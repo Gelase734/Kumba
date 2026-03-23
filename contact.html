@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="stylesheet" href="output.css">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+             theme: {
+  extend: {
+    colors: {
+      primary: "#c9a74a",
+      gold: "#C9A84C",
+
+      ink: "#14120c",
+      midnight: "#0D1520",
+      "slate-custom": "#1a1a24",
+
+      "background-light": "#F5F0E8",
+      "background-dark": "#1f1c13",
+
+      ivory: "#F5F0E8",
+      fog: "rgba(255, 255, 255, 0.05)"
+    },
+
+    fontFamily: {
+      display: ["Cormorant Garamond", "serif"],
+      body: ["Josefin Sans", "sans-serif"],
+      sans: ["Manrope", "sans-serif"],
+      serif: ["Cormorant Garamond", "serif"],
+      accent: ["Josefin Sans", "sans-serif"],
+      mono: ["Space Mono", "monospace"],
+      technical: ["Space Mono", "monospace"]
+    },
+
+    borderRadius: {
+      DEFAULT: "0.25rem",
+      lg: "0.5rem",
+      xl: "0.75rem",
+      full: "9999px"
+    }
+  }
+},
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: #1f1c13;
+        }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-sans { font-family: 'Josefin Sans', sans-serif; }
+        .font-display { font-family: 'Manrope', sans-serif; }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(201, 167, 74, 0.4);
+        }
+        
+        .gold-border-glow:focus {
+            box-shadow: 0 0 10px rgba(201, 167, 74, 0.2);
+        }
+    </style>
+</head>
+
+<header class="fixed top-0 w-full z-50 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="./index.html" class="flex items-center gap-3">
+  <span class="text-xl font-bold tracking-[0.2em] uppercase font-display text-white">
+    Kumba
+  </span>
+</a>
+
+
+
+    <!-- Hamburger mobile -->
+<button id="menuBtn" class="md:hidden text-white">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+
+    <!-- Liens -->
+    <nav class="hidden md:flex flex-wrap gap-x-6 gap-y-3 max-w-3xl">
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="vision.html">Notre Vision</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="apropos.html">À propos</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="expertises.html">Expertises</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="secteurs.html">Secteurs</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="facteurx.html">Facteur X</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="framework.html">Framework</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="pourquoi_nous.html">Pourquoi nous ?</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="references.html">Références</a>
+    </nav>
+
+    <!-- CTA fixe -->
+    <div class="hidden md:block">
+      <a href="contact.html"
+         class="px-6 py-2 border border-primary text-primary text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition-all whitespace-nowrap">
+        Parlons de votre projet
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu"
+     class="fixed inset-0 bg-background-dark text-white transform translate-x-full transition-transform duration-300 ease-in-out z-50 md:hidden">
+
+  <div class="flex justify-between items-center px-6 h-20 border-b border-white/10">
+    <span class="text-lg font-bold tracking-widest uppercase">Menu</span>
+
+    <!-- Close -->
+    <button id="closeMenu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex flex-col space-y-6 px-6 py-10 text-lg font-light">
+
+    <a href="vision.html" class="hover:text-primary transition">Notre Vision</a>
+    <a href="apropos.html" class="hover:text-primary transition">À propos</a>
+    <a href="expertises.html" class="hover:text-primary transition">Expertises</a>
+    <a href="secteurs.html" class="hover:text-primary transition">Secteurs</a>
+    <a href="facteurx.html" class="hover:text-primary transition">Facteur X</a>
+    <a href="framework.html" class="hover:text-primary transition">Framework</a>
+    <a href="pourquoi_nous.html" class="hover:text-primary transition">Pourquoi nous ?</a>
+    <a href="references.html" class="hover:text-primary transition">Références</a>
+
+    <a href="contact.html"
+       class="mt-6 inline-block px-6 py-3 border border-primary text-primary text-sm font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition text-center">
+      Parlons de votre projet
+    </a>
+
+  </nav>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.remove('translate-x-full');
+    document.body.classList.add('overflow-hidden');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    mobileMenu.classList.add('translate-x-full');
+    document.body.classList.remove('overflow-hidden');
+  });
+</script>
+
+<body class="bg-background-light dark:bg-background-dark text-white selection:bg-primary selection:text-ink">
+
+<main class="pt-24 min-h-screen">
+<!-- 1. Hero Sombre -->
+<section class="relative h-[60vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+<div class="absolute inset-0 bg-ink">
+<div class="absolute inset-0 opacity-20" data-alt="Subtle golden radial glow on dark background" style="background-image: radial-gradient(circle at 50% 50%, #c9a74a 0%, transparent 70%);"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto">
+<span class="text-primary uppercase tracking-[0.4em] text-xs mb-6 block font-sans">Contact</span>
+<h1 class="text-white text-5xl md:text-7xl font-serif mb-8 leading-tight tracking-tight">
+                    Entrons en relation
+                </h1>
+<div class="w-24 h-px bg-primary/40 mx-auto"></div>
+</div>
+</section>
+<!-- 2. Intro & Confidentialité -->
+<section class="py-20 px-6 lg:px-20 max-w-4xl mx-auto text-center">
+<div class="inline-flex items-center gap-3 text-primary/80 mb-6">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+<span class="font-sans font-medium tracking-widest text-sm uppercase">Confidentialité &amp; Discrétion</span>
+</div>
+<p class="text-white/70 text-lg md:text-xl font-serif leading-relaxed italic max-w-2xl mx-auto">
+                "Chaque échange avec KUMBA est traité avec la plus haute importance et une confidentialité absolue. Vos projets d'exception méritent une écoute attentive et un anonymat garanti."
+            </p>
+</section>
+<!-- 3. Formulaire Premium -->
+<section class="py-12 px-6 lg:px-20 pb-32">
+<div class="max-w-4xl mx-auto bg-ink/30 border border-primary/10 rounded-xl p-8 md:p-12 shadow-2xl backdrop-blur-sm">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="text-xs uppercase tracking-widest text-primary/60 font-sans ml-1">Nom Complet</label>
+<input class="bg-transparent border-0 border-b border-primary/30 text-white p-4 focus:ring-0 focus:border-primary transition-all gold-border-glow text-lg font-serif" placeholder="Jean Dupont" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs uppercase tracking-widest text-primary/60 font-sans ml-1">Entreprise</label>
+<input class="bg-transparent border-0 border-b border-primary/30 text-white p-4 focus:ring-0 focus:border-primary transition-all gold-border-glow text-lg font-serif" placeholder="Société ou Institution" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs uppercase tracking-widest text-primary/60 font-sans ml-1">Email</label>
+<input class="bg-transparent border-0 border-b border-primary/30 text-white p-4 focus:ring-0 focus:border-primary transition-all gold-border-glow text-lg font-serif" placeholder="contact@example.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs uppercase tracking-widest text-primary/60 font-sans ml-1">Pays / Région</label>
+<input class="bg-transparent border-0 border-b border-primary/30 text-white p-4 focus:ring-0 focus:border-primary transition-all gold-border-glow text-lg font-serif" placeholder="France, Suisse, UAE..." type="text"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-xs uppercase tracking-widest text-primary/60 font-sans ml-1">Message</label>
+<textarea class="bg-transparent border-0 border-b border-primary/30 text-white p-4 focus:ring-0 focus:border-primary transition-all gold-border-glow text-lg font-serif resize-none" placeholder="Décrivez votre vision ou vos besoins..." rows="4"></textarea>
+</div>
+<div class="md:col-span-2 flex justify-center mt-8">
+<button class="group relative flex items-center justify-center min-w-[280px] h-16 bg-primary text-ink font-bold text-lg rounded-lg overflow-hidden transition-all hover:scale-[1.02]">
+<span class="relative z-10 font-sans tracking-[0.2em] uppercase">Envoyer la demande</span>
+<div class="absolute inset-0 bg-white/20 translate-y-16 group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+</div>
+</form>
+</div>
+</section>
+<!-- 4. Infos : Email & Localisation -->
+<section class="bg-ink py-24 px-6 lg:px-20 border-t border-primary/10">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+<div class="flex flex-col gap-4">
+<span class="text-primary font-sans uppercase tracking-widest text-xs">Direct Mail</span>
+<a class="text-2xl font-serif text-white hover:text-primary transition-colors" href="mailto:contact@kumba.com">contact@kumba.com</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-primary font-sans uppercase tracking-widest text-xs">Siège Social</span>
+<p class="text-2xl font-serif text-white">Paris, France</p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-primary font-sans uppercase tracking-widest text-xs">Presence</span>
+<p class="text-2xl font-serif text-white">International / 24/7 Conciergerie</p>
+</div>
+</div>
+</section>
+<!-- 5. CTA Final -->
+<section class="relative py-40 px-6 overflow-hidden">
+<div class="absolute inset-0 bg-background-dark">
+<div class="absolute inset-0 opacity-10" data-alt="Abstract luxurious architectural detail in grayscale" style="background-image: url('./contact.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink"></div>
+</div>
+<div class="relative z-10 text-center max-w-3xl mx-auto">
+<h2 class="text-white text-4xl md:text-6xl font-serif mb-10 leading-tight">
+                    Façonnons l'avenir <br/> de vos projets ensemble.
+                </h2>
+<p class="text-white/50 font-sans tracking-[0.3em] uppercase text-sm mb-12">Disponibilité exclusive</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-8">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary/80 font-sans text-xs uppercase">Consultations ouvertes</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-ink py-20 px-6 lg:px-12 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="text-lg font-extrabold tracking-widest text-white uppercase">Kumba</span>
+</div>
+<p class="text-white/40 text-sm leading-relaxed">
+                    Cabinet de conseil stratégique international spécialisé dans l'accompagnement de projets complexes et la gestion de transitions majeures.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-16">
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Liens</h4>
+<ul class="space-y-4">
+
+
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#privacy">Confidentialité</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html">Mentions légales</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#cookies">Gestion des Cookies</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#property">Propriété Intellectuelle</a></li>
+
+</ul>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Contact</h4>
+<ul class="space-y-4">
+<li class="text-white/50 text-xs">+229 01 98 44 22 11</li>
+<li class="text-white/50 text-xs">contact@kumba.consulting</li>
+
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex justify-between items-center">
+<p class="text-white/20 text-[10px] uppercase tracking-widest">© 2024 KUMBA Strategic Consulting. Tous droits réservés.</p>
+<div class="flex gap-6">
+<!-- Facebook -->
+  <a href="https://facebook.com/tonprofil" target="_blank" aria-label="Facebook" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12a10 10 0 10-11.63 9.88v-6.99H7.9V12h2.47V9.8c0-2.43 1.45-3.78 3.68-3.78
+      1.07 0 2.19.19 2.19.19v2.4h-1.23c-1.21 0-1.59.75-1.59 1.52V12h2.71l-.43 2.89h-2.28v6.99A10 10 0 0022 12z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/tonprofil" target="_blank" aria-label="Instagram" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24
+      5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.25a1.25
+      1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+<a href="https://tiktok.com/@tonprofil" target="_blank" aria-label="TikTok" class="group">
+  <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+       viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.589 6.686a4.793 4.793 0 01-3.77-1.873V15.3a6.4 6.4 0 11-5.54-6.35v3.23a3.2 
+    3.2 0 103.14 3.2V2h3.2a4.8 4.8 0 003.77 1.87v2.816z"/>
+  </svg>
+</a>
+
+
+  <!-- LinkedIn -->
+  <a href="https://linkedin.com/in/tonprofil" target="_blank" aria-label="LinkedIn" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5
+      1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.78v2.19h.07c.66-1.25
+      2.28-2.57 4.69-2.57 5.01 0 5.94 3.3 5.94 7.59V24h-5v-7.86c0-1.87-.03-4.28-2.61-4.28-2.61
+      0-3.01 2.04-3.01 4.15V24h-5V8z"/>
+    </svg>
+  </a>
+
+</div>
+</div>
+</footer>
+</body></html>

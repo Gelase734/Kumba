@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="stylesheet" href="output.css">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+             theme: {
+  extend: {
+    colors: {
+      primary: "#c9a74a",
+      gold: "#C9A84C",
+
+      ink: "#14120c",
+      midnight: "#0D1520",
+      "slate-custom": "#1a1a24",
+
+      "background-light": "#F5F0E8",
+      "background-dark": "#1f1c13",
+
+      ivory: "#F5F0E8",
+      fog: "rgba(255, 255, 255, 0.05)"
+    },
+
+    fontFamily: {
+      display: ["Cormorant Garamond", "serif"],
+      body: ["Josefin Sans", "sans-serif"],
+      sans: ["Manrope", "sans-serif"],
+      serif: ["Cormorant Garamond", "serif"],
+      accent: ["Josefin Sans", "sans-serif"],
+      mono: ["Space Mono", "monospace"],
+      technical: ["Space Mono", "monospace"]
+    },
+
+    borderRadius: {
+      DEFAULT: "0.25rem",
+      lg: "0.5rem",
+      xl: "0.75rem",
+      full: "9999px"
+    }
+  }
+},
+        }
+    </script>
+<style>
+        body { font-family: 'Josefin Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+        .mono-step { font-family: 'Space Mono', monospace; }
+        .fog-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 167, 74, 0.1);
+        }
+    </style>
+</head>
+
+<header class="fixed top-0 w-full z-50 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="./index.html" class="flex items-center gap-3">
+  <span class="text-xl font-bold tracking-[0.2em] uppercase font-display text-white">
+    Kumba
+  </span>
+</a>
+
+
+
+    <!-- Hamburger mobile -->
+<button id="menuBtn" class="md:hidden text-white">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+
+    <!-- Liens -->
+    <nav class="hidden md:flex flex-wrap gap-x-6 gap-y-3 max-w-3xl">
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="vision.html">Notre Vision</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="apropos.html">À propos</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="expertises.html">Expertises</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="secteurs.html">Secteurs</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="facteurx.html">Facteur X</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="framework.html">Framework</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="pourquoi_nous.html">Pourquoi nous ?</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="references.html">Références</a>
+    </nav>
+
+    <!-- CTA fixe -->
+    <div class="hidden md:block">
+      <a href="contact.html"
+         class="px-6 py-2 border border-primary text-primary text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition-all whitespace-nowrap">
+        Parlons de votre projet
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu"
+     class="fixed inset-0 bg-background-dark text-white transform translate-x-full transition-transform duration-300 ease-in-out z-50 md:hidden">
+
+  <div class="flex justify-between items-center px-6 h-20 border-b border-white/10">
+    <span class="text-lg font-bold tracking-widest uppercase">Menu</span>
+
+    <!-- Close -->
+    <button id="closeMenu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex flex-col space-y-6 px-6 py-10 text-lg font-light">
+
+    <a href="vision.html" class="hover:text-primary transition">Notre Vision</a>
+    <a href="apropos.html" class="hover:text-primary transition">À propos</a>
+    <a href="expertises.html" class="hover:text-primary transition">Expertises</a>
+    <a href="secteurs.html" class="hover:text-primary transition">Secteurs</a>
+    <a href="facteurx.html" class="hover:text-primary transition">Facteur X</a>
+    <a href="framework.html" class="hover:text-primary transition">Framework</a>
+    <a href="pourquoi_nous.html" class="hover:text-primary transition">Pourquoi nous ?</a>
+    <a href="references.html" class="hover:text-primary transition">Références</a>
+
+    <a href="contact.html"
+       class="mt-6 inline-block px-6 py-3 border border-primary text-primary text-sm font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition text-center">
+      Parlons de votre projet
+    </a>
+
+  </nav>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.remove('translate-x-full');
+    document.body.classList.add('overflow-hidden');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    mobileMenu.classList.add('translate-x-full');
+    document.body.classList.remove('overflow-hidden');
+  });
+</script>
+
+<body class="bg-background-dark text-white overflow-x-hidden">
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 md:pt-52 md:pb-40 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(circle_at_50%_50%,#c9a74a_0%,transparent_50%)]"></div>
+<div class="relative z-10 max-w-4xl">
+<span class="text-gold text-xs uppercase tracking-[0.4em] mb-6 block mono-step">Institutional Excellence</span>
+<h1 class="text-4xl md:text-7xl  font-serif leading-tight mb-8">
+                    Une méthodologie claire.<br/>Des résultats maîtrisés.
+                </h1>
+<p class="text-lg md:text-xl text-white/60 font-light max-w-2xl mx-auto leading-relaxed">
+                    Notre processus stratégique repose sur une rigueur institutionnelle et une expertise de terrain pour sécuriser chaque étape de votre déploiement.
+                </p>
+<div class="mt-12 flex justify-center">
+<span class="material-symbols-outlined text-gold animate-bounce text-3xl">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Intro Section (Ivory) -->
+<section class="bg-ivory text-ink py-24 md:py-32 px-6">
+<div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-4xl md:text-5xl font-medium leading-tight mb-6">
+                        La logique globale de notre accompagnement
+                    </h2>
+<div class="w-20 h-1 bg-gold mb-8"></div>
+</div>
+<div>
+<p class="text-xl md:text-2xl font-light leading-relaxed text-ink/80">
+                        Le framework KUMBA a été conçu pour transformer la complexité en opportunités structurées. Nous agissons comme le garant de la cohérence stratégique et de la sécurité opérationnelle de vos projets les plus ambitieux.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="py-24 md:py-40 px-6 bg-ink relative">
+<div class="max-w-[1200px] mx-auto">
+<div class="text-center mb-24">
+<h2 class="text-4xl md:text-5xl font-medium mb-4">Le Framework Stratégique</h2>
+<p class="text-gold text-sm tracking-widest uppercase mono-step">06 Phases d'Exécution</p>
+</div>
+<div class="relative">
+<!-- Vertical Line (Desktop) -->
+<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/10 hidden md:block"></div>
+<div class="space-y-24">
+<!-- Step 1 -->
+<div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20 text-center md:text-right">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Analyse stratégique</h3>
+<p class="text-white/50 leading-relaxed">Audit et cadrage complet des objectifs. Nous définissons le périmètre d'intervention pour aligner les intérêts financiers et opérationnels.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">01</span>
+</div>
+<div class="md:w-1/2 md:pl-20">
+<span class="material-symbols-outlined text-white/10 text-6xl">insights</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pl-20 text-center md:text-left">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Identification opportunités</h3>
+<p class="text-white/50 leading-relaxed">Sourcing qualifié via notre réseau propriétaire. Chaque actif est passé au crible de nos critères de performance institutionnels.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">02</span>
+</div>
+<div class="md:w-1/2 md:pr-20 flex justify-end">
+<span class="material-symbols-outlined text-white/10 text-6xl">travel_explore</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20 text-center md:text-right">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Mise en relation</h3>
+<p class="text-white/50 leading-relaxed">Activation de notre réseau d'influence. Nous connectons les porteurs de capitaux avec les acteurs clés du terrain.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">03</span>
+</div>
+<div class="md:w-1/2 md:pl-20">
+<span class="material-symbols-outlined text-white/10 text-6xl">hub</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pl-20 text-center md:text-left">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Négociation &amp; Structuration</h3>
+<p class="text-white/50 leading-relaxed">Ingénierie contractuelle avancée. Nous verrouillons les conditions pour garantir la pérennité et la sécurité des accords.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">04</span>
+</div>
+<div class="md:w-1/2 md:pr-20 flex justify-end">
+<span class="material-symbols-outlined text-white/10 text-6xl">handshake</span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20 text-center md:text-right">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Implémentation sécurisée</h3>
+<p class="text-white/50 leading-relaxed">Déploiement opérationnel sur le terrain. Nos équipes supervisent l'exécution pour écarter tout risque de dérive.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">05</span>
+</div>
+<div class="md:w-1/2 md:pl-20">
+<span class="material-symbols-outlined text-white/10 text-6xl">verified_user</span>
+</div>
+</div>
+<!-- Step 6 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pl-20 text-center md:text-left">
+<h3 class="text-2xl md:text-3xl font-medium mb-4">Suivi &amp; Optimisation</h3>
+<p class="text-white/50 leading-relaxed">Performance long terme. Audit régulier des résultats et ajustements stratégiques pour maximiser le ROI.</p>
+</div>
+<div class="relative z-10 w-12 h-12 bg-ink border-2 border-gold flex items-center justify-center rounded-full">
+<span class="mono-step text-gold text-sm font-bold">06</span>
+</div>
+<div class="md:w-1/2 md:pr-20 flex justify-end">
+<span class="material-symbols-outlined text-white/10 text-6xl">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Engagement Cards Section -->
+<section class="py-24 bg-ink border-t border-white/5 px-6">
+<div class="max-w-[1200px] mx-auto">
+<div class="grid md:grid-cols-2 gap-12">
+<div class="fog-card p-10 rounded-xl">
+<span class="text-gold text-xs uppercase tracking-widest mono-step mb-6 block">KUMBA Leadership</span>
+<h3 class="text-3xl font-medium mb-6">Gestion du temps &amp; Effort</h3>
+<p class="text-white/60 mb-8 leading-relaxed">
+                            KUMBA prend en charge 85% de la charge opérationnelle et administrative. Votre implication est concentrée sur les décisions stratégiques et la validation des jalons critiques.
+                        </p>
+<div class="space-y-4">
+<div class="flex justify-between text-xs uppercase tracking-widest opacity-60">
+<span>Analyse &amp; Sourcing</span>
+<span>100% KUMBA</span>
+</div>
+<div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gold w-full"></div>
+</div>
+<div class="flex justify-between text-xs uppercase tracking-widest opacity-60 pt-4">
+<span>Décision Finale</span>
+<span>100% Client</span>
+</div>
+<div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-white/40 w-[20%]"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-center space-y-8">
+<div>
+<h4 class="text-2xl font-medium mb-4">Maîtrise des délais</h4>
+<p class="text-white/60 leading-relaxed">Grâce à notre framework, nous réduisons le "time-to-market" de vos investissements de 40% en moyenne par rapport à un sourcing traditionnel.</p>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="border-l border-gold pl-6">
+<p class="text-3xl font-bold mono-step">85%</p>
+<p class="text-xs uppercase tracking-widest text-white/50">Délégation</p>
+</div>
+<div class="border-l border-gold pl-6">
+<p class="text-3xl font-bold mono-step">0%</p>
+<p class="text-xs uppercase tracking-widest text-white/50">Incertitude</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="relative py-32 px-6 overflow-hidden bg-ivory text-ink">
+<div class="absolute right-0 top-0 w-1/3 h-full bg-gold opacity-10"></div>
+<div class="relative z-10 max-w-4xl mx-auto text-center">
+<h2 class="text-5xl md:text-7xl font-medium mb-10 leading-tight">
+                    Prêt à sécuriser<br/>votre déploiement ?
+                </h2>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="bg-ink text-white px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] rounded-sm hover:scale-105 transition-all">
+                        Structurons votre projet
+                    </button>
+<button class="border border-ink/20 px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] rounded-sm hover:bg-ink hover:text-white transition-all">
+                        Consulter nos projets
+                    </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-ink py-20 px-6 lg:px-12 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="text-lg font-extrabold tracking-widest text-white uppercase">Kumba</span>
+</div>
+<p class="text-white/40 text-sm leading-relaxed">
+                    Cabinet de conseil stratégique international spécialisé dans l'accompagnement de projets complexes et la gestion de transitions majeures.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-16">
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Liens</h4>
+<ul class="space-y-4">
+
+
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#privacy">Confidentialité</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html">Mentions légales</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#cookies">Gestion des Cookies</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#property">Propriété Intellectuelle</a></li>
+
+</ul>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Contact</h4>
+<ul class="space-y-4">
+<li class="text-white/50 text-xs">+229 01 98 44 22 11</li>
+<li class="text-white/50 text-xs">contact@kumba.consulting</li>
+
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex justify-between items-center">
+<p class="text-white/20 text-[10px] uppercase tracking-widest">© 2024 KUMBA Strategic Consulting. Tous droits réservés.</p>
+<div class="flex gap-6">
+<!-- Facebook -->
+  <a href="https://facebook.com/tonprofil" target="_blank" aria-label="Facebook" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12a10 10 0 10-11.63 9.88v-6.99H7.9V12h2.47V9.8c0-2.43 1.45-3.78 3.68-3.78
+      1.07 0 2.19.19 2.19.19v2.4h-1.23c-1.21 0-1.59.75-1.59 1.52V12h2.71l-.43 2.89h-2.28v6.99A10 10 0 0022 12z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/tonprofil" target="_blank" aria-label="Instagram" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24
+      5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.25a1.25
+      1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+<a href="https://tiktok.com/@tonprofil" target="_blank" aria-label="TikTok" class="group">
+  <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+       viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.589 6.686a4.793 4.793 0 01-3.77-1.873V15.3a6.4 6.4 0 11-5.54-6.35v3.23a3.2 
+    3.2 0 103.14 3.2V2h3.2a4.8 4.8 0 003.77 1.87v2.816z"/>
+  </svg>
+</a>
+
+
+  <!-- LinkedIn -->
+  <a href="https://linkedin.com/in/tonprofil" target="_blank" aria-label="LinkedIn" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5
+      1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.78v2.19h.07c.66-1.25
+      2.28-2.57 4.69-2.57 5.01 0 5.94 3.3 5.94 7.59V24h-5v-7.86c0-1.87-.03-4.28-2.61-4.28-2.61
+      0-3.01 2.04-3.01 4.15V24h-5V8z"/>
+    </svg>
+  </a>
+
+</div>
+</div>
+</footer>
+</div>
+</body></html>

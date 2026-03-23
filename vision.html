@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KUMBA | Engagement &amp; Vision</title>
+<link rel="stylesheet" href="output.css">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+             theme: {
+  extend: {
+    colors: {
+      primary: "#c9a74a",
+      gold: "#C9A84C",
+
+      ink: "#14120c",
+      midnight: "#0D1520",
+      "slate-custom": "#1a1a24",
+
+      "background-light": "#F5F0E8",
+      "background-dark": "#1f1c13",
+
+      ivory: "#F5F0E8",
+      fog: "rgba(255, 255, 255, 0.05)"
+    },
+
+    fontFamily: {
+      display: ["Cormorant Garamond", "serif"],
+      body: ["Josefin Sans", "sans-serif"],
+      sans: ["Manrope", "sans-serif"],
+      serif: ["Cormorant Garamond", "serif"],
+      accent: ["Josefin Sans", "sans-serif"],
+      mono: ["Space Mono", "monospace"],
+      technical: ["Space Mono", "monospace"]
+    },
+
+    borderRadius: {
+      DEFAULT: "0.25rem",
+      lg: "0.5rem",
+      xl: "0.75rem",
+      full: "9999px"
+    }
+  }
+},
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-mono-custom { font-family: 'Space Mono', monospace; }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.7) 0%, rgba(10, 10, 15, 1) 100%);
+        }
+        .gold-halo {
+            background: radial-gradient(circle at center, rgba(201, 168, 76, 0.15) 0%, rgba(10, 10, 15, 0) 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(201, 168, 76, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<header class="fixed top-0 w-full z-50 border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="./index.html" class="flex items-center gap-3">
+  <span class="text-xl font-bold tracking-[0.2em] uppercase font-display text-white">
+    Kumba
+  </span>
+</a>
+
+
+
+    <!-- Hamburger mobile -->
+<button id="menuBtn" class="md:hidden text-white">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+
+    <!-- Liens -->
+    <nav class="hidden md:flex flex-wrap gap-x-6 gap-y-3 max-w-3xl">
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="vision.html">Notre Vision</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="apropos.html">À propos</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="expertises.html">Expertises</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="secteurs.html">Secteurs</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="facteurx.html">Facteur X</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="framework.html">Framework</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="pourquoi_nous.html">Pourquoi nous ?</a>
+      <a class="text-sm font-medium text-white/70 hover:text-primary transition-colors" href="references.html">Références</a>
+    </nav>
+
+    <!-- CTA fixe -->
+    <div class="hidden md:block">
+      <a href="contact.html"
+         class="px-6 py-2 border border-primary text-primary text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition-all whitespace-nowrap">
+        Parlons de votre projet
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu"
+     class="fixed inset-0 bg-background-dark text-white transform translate-x-full transition-transform duration-300 ease-in-out z-50 md:hidden">
+
+  <div class="flex justify-between items-center px-6 h-20 border-b border-white/10">
+    <span class="text-lg font-bold tracking-widest uppercase">Menu</span>
+
+    <!-- Close -->
+    <button id="closeMenu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex flex-col space-y-6 px-6 py-10 text-lg font-light">
+
+    <a href="vision.html" class="hover:text-primary transition">Notre Vision</a>
+    <a href="apropos.html" class="hover:text-primary transition">À propos</a>
+    <a href="expertises.html" class="hover:text-primary transition">Expertises</a>
+    <a href="secteurs.html" class="hover:text-primary transition">Secteurs</a>
+    <a href="facteurx.html" class="hover:text-primary transition">Facteur X</a>
+    <a href="framework.html" class="hover:text-primary transition">Framework</a>
+    <a href="pourquoi_nous.html" class="hover:text-primary transition">Pourquoi nous ?</a>
+    <a href="references.html" class="hover:text-primary transition">Références</a>
+
+    <a href="contact.html"
+       class="mt-6 inline-block px-6 py-3 border border-primary text-primary text-sm font-bold uppercase tracking-widest rounded-lg hover:bg-primary hover:text-background-dark transition text-center">
+      Parlons de votre projet
+    </a>
+
+  </nav>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.remove('translate-x-full');
+    document.body.classList.add('overflow-hidden');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    mobileMenu.classList.add('translate-x-full');
+    document.body.classList.remove('overflow-hidden');
+  });
+</script>
+
+
+
+
+
+
+
+<body class="bg-background-light dark:bg-background-dark text-ink dark:text-ivory selection:bg-gold/30">
+
+
+<!-- 1. Hero Section (Midnight) -->
+<section class="relative min-h-screen flex items-center justify-center bg-ink overflow-hidden pt-20">
+<div class="absolute inset-0 opacity-40">
+<div class="absolute inset-0 bg-ink hero-gradient z-10"></div>
+<div class="w-full h-full bg-cover bg-center grayscale contrast-125 scale-110" data-alt="Abstract aerial view of African landscape landscape at dusk" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtDzn11kfdx4T_50bY5X0wJiTX4peCVNHJKnY4gDRB2z-LZ4SW7S8yI67VHJl0UbAdWnWmeBYojBS-Of9S0uxwIqPntkJF65lIFbQZOpjj6SXxHuCoE4D4KkEGqJ2PNbmfJyTQd4zMADMOk678pVdiUvkA5WdkqBOrIZahj1RyUahIRLMR4Iis-15OKn3AM6oCe9K33wYOkbPwUPrgfSMAl5fbEK7LZrqZT93Lst4bMdUx7f28fQiWG-FYcrLr47NYgZX_u9eeGyIw')">
+</div>
+</div>
+<div class="relative z-20 text-center max-w-4xl px-6">
+<span class="inline-block text-gold font-mono-custom text-xs uppercase tracking-[0.4em] mb-8 animate-pulse">Consulting Stratégique</span>
+<h1 class="text-ivory font-serif text-5xl md:text-7xl  leading-[1.1] mb-8">
+                Construire l’excellence africaine, <span class="italic text-gold">durablement.</span>
+</h1>
+<p class="text-ivory/70 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                Un engagement stratégique au service du développement et de la valeur partagée à travers le continent.
+            </p>
+<div class="mt-12">
+<span class="material-symbols-outlined text-primary text-4xl animate-bounce">expand_more</span>
+</div>
+</div>
+</section>
+<!-- 2. Section Vision (Ivory) -->
+<section class="py-24 md:py-40 bg-ivory text-ink" id="vision">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-7">
+<h2 class="text-gold font-mono-custom text-xs uppercase tracking-[0.3em] mb-6">Notre Positionnement</h2>
+<div class="space-y-8">
+<p class="font-display text-3xl md:text-5xl leading-tight">
+                        L'Afrique n'est pas seulement une destination de croissance, c'est le laboratoire de l'excellence de demain.
+                    </p>
+<div class="w-20 h-[1px] bg-gold/50"></div>
+<p class="text-lg md:text-xl font-light leading-relaxed text-ink/80">
+                        Chez KUMBA, nous concevons des ponts durables qui relient les ambitions globales aux réalités locales. Notre approche repose sur une compréhension fine des écosystèmes, créant une valeur partagée qui traverse les générations et redéfinit les standards de réussite.
+                    </p>
+<p class="text-lg md:text-xl font-light leading-relaxed text-ink/80">
+                        Nous agissons comme des catalyseurs de transformation, alliant rigueur institutionnelle et agilité entrepreneuriale pour bâtir des infrastructures de confiance.
+                    </p>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-[4/5] bg-ink overflow-hidden border border-gold/20">
+<img alt="Architectural structure" class="w-full h-full object-cover opacity-80" data-alt="Close-up of a sophisticated geometric architectural structure" src="./vision.png"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-48 h-48 border border-gold/30 hidden md:block"></div>
+</div>
+</div>
+</section>
+<!-- 3. Section Engagements (Slate/Dark) -->
+<section class="py-24 md:py-40 bg-slate-custom text-ivory">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="text-center mb-20">
+<h2 class="text-gold font-mono-custom text-xs uppercase tracking-[0.3em] mb-4">Piliers Fondamentaux</h2>
+<h3 class="font-display text-4xl md:text-5xl">Nos Engagements Stratégiques</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+<!-- Engagement 1 -->
+<div class="glass-card p-10 md:p-12 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-0 bg-gold transition-all duration-500 group-hover:h-full"></div>
+<span class="material-symbols-outlined text-gold text-4xl font-light mb-8 block">verified_user</span>
+<h4 class="font-mono-custom text-sm font-bold tracking-widest text-gold mb-4 uppercase">Éthique</h4>
+<p class="text-ivory/70 font-light text-lg leading-relaxed">
+                        L’intégrité est le socle de chaque conseil stratégique. Nous opérons avec une transparence radicale pour garantir la pérennité des projets et la confiance de nos partenaires.
+                    </p>
+</div>
+<!-- Engagement 2 -->
+<div class="glass-card p-10 md:p-12 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-0 bg-gold transition-all duration-500 group-hover:h-full"></div>
+<span class="material-symbols-outlined text-gold text-4xl font-light mb-8 block">shield</span>
+<h4 class="font-mono-custom text-sm font-bold tracking-widest text-gold mb-4 uppercase">Sécurité</h4>
+<p class="text-ivory/70 font-light text-lg leading-relaxed">
+                        Maîtrise des risques et stabilité opérationnelle. Nous sécurisons vos investissements et vos opérations dans des environnements complexes et changeants.
+                    </p>
+</div>
+<!-- Engagement 3 -->
+<div class="glass-card p-10 md:p-12 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-0 bg-gold transition-all duration-500 group-hover:h-full"></div>
+<span class="material-symbols-outlined text-gold text-4xl font-light mb-8 block">hub</span>
+<h4 class="font-mono-custom text-sm font-bold tracking-widest text-gold mb-4 uppercase">Impact</h4>
+<p class="text-ivory/70 font-light text-lg leading-relaxed">
+                        Création de valeur partagée. Nous mesurons notre succès à l'aune de l'impact positif réel sur les communautés locales et le développement économique durable.
+                    </p>
+</div>
+<!-- Engagement 4 -->
+<div class="glass-card p-10 md:p-12 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-0 bg-gold transition-all duration-500 group-hover:h-full"></div>
+<span class="material-symbols-outlined text-gold text-4xl font-light mb-8 block">handshake</span>
+<h4 class="font-mono-custom text-sm font-bold tracking-widest text-gold mb-4 uppercase">Partenariats</h4>
+<p class="text-ivory/70 font-light text-lg leading-relaxed">
+                        Collaboration à long terme. Nous ne sommes pas des prestataires, mais des alliés stratégiques engagés dans la durée pour la réussite de vos ambitions africaines.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Section Citation (Midnight) -->
+<section class="py-32 md:py-52 bg-ink relative overflow-hidden">
+<div class="absolute inset-0 gold-halo"></div>
+<div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+<span class="material-symbols-outlined text-gold/30 text-6xl mb-12">format_quote</span>
+<blockquote class="font-display text-4xl md:text-6xl text-ivory leading-tight italic">
+                "Nous ne nous contentons pas d’ouvrir des portes – nous construisons des <span class="text-gold">ponts durables</span> vers la réussite africaine."
+            </blockquote>
+<div class="mt-12 flex items-center justify-center gap-4">
+<div class="w-12 h-[1px] bg-gold/40"></div>
+<cite class="font-mono-custom text-xs uppercase tracking-widest text-gold not-italic">KUMBA Strategic Consulting</cite>
+<div class="w-12 h-[1px] bg-gold/40"></div>
+</div>
+</div>
+</section>
+<!-- 5. CTA final -->
+<section class="py-24 bg-ivory border-t border-gold/10">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<h2 class="font-display text-4xl md:text-5xl text-ink mb-10">Prêt à transformer vos ambitions ?</h2>
+<p class="text-ink/60 max-w-xl mx-auto mb-12 text-lg font-light">
+                Rejoignez-nous dans cette vision d'excellence et de développement stratégique pour l'Afrique de demain.
+            </p>
+<button class="bg-ink text-gold border border-ink hover:bg-transparent hover:text-ink px-12 py-5 text-sm font-mono-custom uppercase tracking-[0.2em] transition-all duration-300">
+                Partager notre vision
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-ink py-20 px-6 lg:px-12 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="text-lg font-extrabold tracking-widest text-white uppercase">Kumba</span>
+</div>
+<p class="text-white/40 text-sm leading-relaxed">
+                    Cabinet de conseil stratégique international spécialisé dans l'accompagnement de projets complexes et la gestion de transitions majeures.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-16">
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Liens</h4>
+<ul class="space-y-4">
+
+
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#privacy">Confidentialité</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html">Mentions légales</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#cookies">Gestion des Cookies</a></li>
+<li><a class="text-white/50 text-xs hover:text-primary transition-colors" href="mention_legale.html#property">Propriété Intellectuelle</a></li>
+
+</ul>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase tracking-[0.2em] mb-6">Contact</h4>
+<ul class="space-y-4">
+<li class="text-white/50 text-xs">+229 01 98 44 22 11</li>
+<li class="text-white/50 text-xs">contact@kumba.consulting</li>
+
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex justify-between items-center">
+<p class="text-white/20 text-[10px] uppercase tracking-widest">© 2024 KUMBA Strategic Consulting. Tous droits réservés.</p>
+<div class="flex gap-6">
+<!-- Facebook -->
+  <a href="https://facebook.com/tonprofil" target="_blank" aria-label="Facebook" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12a10 10 0 10-11.63 9.88v-6.99H7.9V12h2.47V9.8c0-2.43 1.45-3.78 3.68-3.78
+      1.07 0 2.19.19 2.19.19v2.4h-1.23c-1.21 0-1.59.75-1.59 1.52V12h2.71l-.43 2.89h-2.28v6.99A10 10 0 0022 12z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/tonprofil" target="_blank" aria-label="Instagram" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24
+      5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.25a1.25
+      1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+<a href="https://tiktok.com/@tonprofil" target="_blank" aria-label="TikTok" class="group">
+  <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+       viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.589 6.686a4.793 4.793 0 01-3.77-1.873V15.3a6.4 6.4 0 11-5.54-6.35v3.23a3.2 
+    3.2 0 103.14 3.2V2h3.2a4.8 4.8 0 003.77 1.87v2.816z"/>
+  </svg>
+</a>
+
+
+  <!-- LinkedIn -->
+  <a href="https://linkedin.com/in/tonprofil" target="_blank" aria-label="LinkedIn" class="group">
+    <svg class="w-5 h-5 text-white/30 group-hover:text-primary transition duration-300"
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5
+      1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.78v2.19h.07c.66-1.25
+      2.28-2.57 4.69-2.57 5.01 0 5.94 3.3 5.94 7.59V24h-5v-7.86c0-1.87-.03-4.28-2.61-4.28-2.61
+      0-3.01 2.04-3.01 4.15V24h-5V8z"/>
+    </svg>
+  </a>
+
+</div>
+</div>
+</footer>
+</body></html>
